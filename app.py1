@@ -1,0 +1,79 @@
+# =====================================================
+# GEO-ALERT + SCAN ALERT
+# =====================================================
+
+st.header("📍 Geo-Alert & Scan Alert")
+
+st.write(
+    "Monitor the investigation location and trigger "
+    "an alert when high-risk deepfake content is detected."
+)
+
+col1, col2 = st.columns(2)
+
+# Location
+with col1:
+
+    st.subheader("📍 Investigation Location")
+
+    location = st.selectbox(
+        "Select Location",
+        [
+            "Hyderabad, India",
+            "Bengaluru, India",
+            "Mumbai, India",
+            "Delhi, India",
+            "Other"
+        ]
+    )
+
+    st.write("**Current Investigation:**")
+    st.info(location)
+
+
+# Alert
+with col2:
+
+    st.subheader("🚨 Scan Alert")
+
+    scan_button = st.button(
+        "🔍 Scan & Check Threat",
+        use_container_width=True
+    )
+
+    if scan_button:
+
+        if risk_score >= 80:
+
+            st.error(
+                "🚨 HIGH-RISK DEEPFAKE DETECTED!"
+            )
+
+            st.warning(
+                f"📍 Location: {location}"
+            )
+
+            st.write(
+                "🔊 BUZZER ALERT: ON"
+            )
+
+            # Buzzer simulation
+            st.audio(
+                "https://www.soundjay.com/buttons/sounds/beep-07.mp3"
+            )
+
+        elif risk_score >= 50:
+
+            st.warning(
+                "⚠️ MEDIUM-RISK CONTENT DETECTED"
+            )
+
+            st.write(
+                f"📍 Location: {location}"
+            )
+
+        else:
+
+            st.success(
+                "✅ LOW-RISK CONTENT"
+            )
